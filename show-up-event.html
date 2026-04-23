@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Personal Branding for Social Media — IMPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #ffffff; color: #111827; font-family: 'DM Sans', sans-serif; -webkit-text-size-adjust: 100%; }
+
+    /* HERO */
+    .hero { background-color: #2C4DD9; padding: 36px 7vw 64px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: -120px; right: -120px; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); pointer-events: none; }
+
+    .hero-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 64px; }
+    .hero-wordmark { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7); }
+    .hero-badge { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #2C4DD9; background: #ffffff; padding: 7px 14px; border-radius: 2px; }
+
+    .hero-label { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 20px; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(40px, 7vw, 80px); line-height: 1.02; color: #ffffff; margin-bottom: 8px; }
+    .hero h1 em { font-style: italic; color: rgba(255,255,255,0.42); display: block; }
+    .hero-sub { font-size: clamp(14px, 1.8vw, 17px); color: rgba(255,255,255,0.5); font-weight: 300; margin-top: 20px; line-height: 1.6; max-width: 480px; }
+
+    /* META STRIP */
+    .meta-strip { background: #111827; padding: 22px 7vw; display: flex; gap: 40px; flex-wrap: wrap; }
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .meta-value { font-size: 15px; font-weight: 500; color: #ffffff; }
+
+    /* ABOUT */
+    .about { background: #ffffff; padding: 60px 7vw; border-bottom: 1px solid #E5E7EB; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2C4DD9; margin-bottom: 16px; }
+    .about p { font-size: clamp(15px, 1.8vw, 18px); color: #6B7280; font-weight: 300; line-height: 1.75; max-width: 640px; }
+
+    /* TAKEAWAYS */
+    .takeaways { background: #ffffff; padding: 60px 7vw; border-bottom: 1px solid #E5E7EB; }
+    .takeaway-list { display: flex; flex-direction: column; }
+    .takeaway-item { display: flex; align-items: baseline; gap: 20px; padding: 18px 0; border-top: 1px solid #E5E7EB; }
+    .takeaway-item:last-child { border-bottom: 1px solid #E5E7EB; }
+    .t-num { font-family: 'DM Serif Display', serif; font-size: 13px; font-style: italic; color: #2C4DD9; flex-shrink: 0; width: 24px; }
+    .t-text { font-size: 16px; color: #111827; font-weight: 400; line-height: 1.4; }
+
+    /* WHAT WE COVER */
+    .cover { background: #F8F9FE; padding: 60px 7vw; }
+    .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 0; }
+    .cover-card { background: #ffffff; padding: 32px 24px; border-top: 2px solid #2C4DD9; }
+    .c-num { display: block; font-family: 'DM Serif Display', serif; font-size: 12px; color: #2C4DD9; margin-bottom: 14px; }
+    .cover-card h3 { font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 10px; line-height: 1.4; }
+    .cover-card p { font-size: 13px; color: #6B7280; font-weight: 300; line-height: 1.7; }
+
+    /* SPEAKERS */
+    .speakers { background: #ffffff; padding: 60px 7vw; border-top: 1px solid #E5E7EB; }
+    .speakers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .speaker-card { background: #F8F9FE; padding: 36px 28px; }
+    .sp-name { font-family: 'DM Serif Display', serif; font-size: 24px; color: #111827; margin-bottom: 4px; }
+    .sp-role { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2C4DD9; margin-bottom: 16px; }
+    .sp-bio { font-size: 13px; color: #6B7280; font-weight: 300; line-height: 1.75; margin-bottom: 18px; }
+    .sp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sp-tag { font-size: 11px; font-weight: 500; color: #2C4DD9; background: #EEF1FD; padding: 5px 12px; border-radius: 100px; }
+
+    /* FOOTER */
+    footer { background-color: #2C4DD9; padding: 24px 7vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    footer p, footer a { font-size: 12px; color: rgba(255,255,255,0.35); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,0.7); }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+      .cover-grid { grid-template-columns: 1fr; }
+      .speakers-grid { grid-template-columns: 1fr; }
+      .meta-strip { gap: 20px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-nav">
+      <span class="hero-wordmark">careerbübble™</span>
+      <span class="hero-badge">IMPA SESSION</span>
+    </div>
+    <div class="hero-label">Expert Talk</div>
+    <h1>Personal Branding<br>for Social Media<em>Your image, aligning<br>with your brand.</em></h1>
+    <p class="hero-sub">A session for image and communication professionals who want their online presence to match who they are.</p>
+  </div>
+
+  <!-- META STRIP -->
+  <div class="meta-strip">
+    <div class="meta-item"><span class="meta-label">Date</span><span class="meta-value">29th April</span></div>
+    <div class="meta-item"><span class="meta-label">Time</span><span class="meta-value">7:00 PM</span></div>
+    <div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Online Session</span></div>
+    <div class="meta-item"><span class="meta-label">Chapters</span><span class="meta-value">Chandigarh &amp; Gurgaon</span></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <div class="sec-label reveal">What This Session Is About</div>
+    <p class="reveal">Most professionals are sharp in person. Online, they disappear or sound like everyone else. This session closes that gap. You will leave knowing exactly what needs to change and how to change it.</p>
+  </div>
+
+  <!-- TAKEAWAYS -->
+  <div class="takeaways">
+    <div class="sec-label reveal">What You Will Take Away</div>
+    <div class="takeaway-list">
+      <div class="takeaway-item reveal"><span class="t-num">01</span><span class="t-text">Clarity on what you want to be known for</span></div>
+      <div class="takeaway-item reveal"><span class="t-num">02</span><span class="t-text">A communication style that sounds like you</span></div>
+      <div class="takeaway-item reveal"><span class="t-num">03</span><span class="t-text">How clients perceive you online and what to fix</span></div>
+      <div class="takeaway-item reveal"><span class="t-num">04</span><span class="t-text">A simple structure for your positioning</span></div>
+      <div class="takeaway-item reveal"><span class="t-num">05</span><span class="t-text">Confidence in how you show up in any room</span></div>
+      <div class="takeaway-item reveal"><span class="t-num">06</span><span class="t-text">A visual identity that is consistent across platforms</span></div>
+    </div>
+  </div>
+
+  <!-- WHAT WE COVER -->
+  <div class="cover">
+    <div class="sec-label reveal">What We Will Cover</div>
+    <br>
+    <div class="cover-grid">
+      <div class="cover-card reveal">
+        <span class="c-num">01</span>
+        <h3>Your online presence is your first impression</h3>
+        <p>How people judge you before they meet you. What gets lost when your digital presence does not match your expertise.</p>
+      </div>
+      <div class="cover-card reveal">
+        <span class="c-num">02</span>
+        <h3>Aligning your image with your brand voice</h3>
+        <p>What you look like, what you say, and how you say it — these three need to work together.</p>
+      </div>
+      <div class="cover-card reveal">
+        <span class="c-num">03</span>
+        <h3>A consistent visual identity on social media</h3>
+        <p>Profile photos, bios, grids, content — what makes a brand look intentional and easy to recognise.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKERS -->
+  <div class="speakers">
+    <div class="sec-label reveal">Facilitated By</div>
+    <br>
+    <div class="speakers-grid">
+      <div class="speaker-card reveal">
+        <div class="sp-name">Merushri Baboota</div>
+        <div class="sp-role">Founder, careerbübble</div>
+        <p class="sp-bio">Merushri has counselled over 500 students and works with founders and teams on soft skills, communication, and creative strategy. Her focus is helping people get clear on who they are and how they show up — in conversations, in rooms, and on screen. She is a UCLA Certified Global Career Counsellor and a Certified Practitioner Coach.</p>
+        <div class="sp-tags">
+          <span class="sp-tag">Soft Skills Trainer</span>
+          <span class="sp-tag">Career Counsellor</span>
+          <span class="sp-tag">Creative Strategist</span>
+          <span class="sp-tag">UCLA Certified</span>
+        </div>
+      </div>
+      <div class="speaker-card reveal">
+        <div class="sp-name">Manmeet Kaur</div>
+        <div class="sp-role">Graphic Designer and Brand Strategist</div>
+        <p class="sp-bio">Manmeet works with founders and personal brands to build identities that are clear, consistent, and easy to recognise. She runs ResumeGuru, her own brand helping professionals present themselves with clarity on paper and online.</p>
+        <div class="sp-tags">
+          <span class="sp-tag">Brand Strategy</span>
+          <span class="sp-tag">Visual Identity</span>
+          <span class="sp-tag">Founder, ResumeGuru</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>careerbübble™ × Manmeet Kaur &nbsp;·&nbsp; IMPA Chandigarh &amp; Gurgaon Chapters</p>
+    <a href="https://yourcareerbubble.com" target="_blank">yourcareerbubble.com</a>
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60);
+      });
+    }, { threshold: 0.08 });
+    els.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
